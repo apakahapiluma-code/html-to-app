@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Saya</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --accent: #2962FF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --fg: #eeeeee;
+      --accent: #82B1FF;
+    }
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, Roboto, Arial, sans-serif;
+    height: 100%;
+  }
+  .wrap {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100vh; text-align: center; padding: 24px; box-sizing: border-box;
+  }
+  h1 { color: var(--accent); }
+  select { margin-top: 16px; padding: 8px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="title">Halo!</h1>
+    <p id="desc">Ganti isi folder ini dengan HTML/CSS/JS kamu sendiri.</p>
+    <select id="langPicker">
+      <option value="id">Bahasa Indonesia</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+<script>
+  // Contoh sederhana multi-bahasa di sisi web (tanpa perlu rebuild APK).
+  var strings = {
+    id: { title: "Halo!", desc: "Ganti isi folder ini dengan HTML/CSS/JS kamu sendiri." },
+    en: { title: "Hello!", desc: "Replace this folder's content with your own HTML/CSS/JS." }
+  };
+
+  function applyLang(lang) {
+    var s = strings[lang] || strings.id;
+    document.getElementById('title').textContent = s.title;
+    document.getElementById('desc').textContent = s.desc;
+    document.documentElement.lang = lang;
+  }
+
+  var initial = (navigator.language || 'id').slice(0,2);
+  if (!strings[initial]) initial = 'id';
+  document.getElementById('langPicker').value = initial;
+  applyLang(initial);
+
+  document.getElementById('langPicker').addEventListener('change', function(e){
+    applyLang(e.target.value);
+  });
+</script>
+</body>
+</html>
